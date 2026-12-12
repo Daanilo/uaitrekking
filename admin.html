@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Área do organizador | Uai Trekking</title>
+  <meta name="theme-color" content="#1B4332">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4332'/%3E%3Cpath d='M6 24l6.5-11 4 6.5L19.5 15 26 24z' fill='%23F2A33C'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#conteudo-admin">Ir para o conteúdo</a>
+
+  <!-- Sprite do admin -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="a-montanha" viewBox="0 0 24 24">
+      <path d="M3 20h18L14.5 6.5l-4.2 7.3L7.8 10 3 20Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="a-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-editar" viewBox="0 0 24 24"><path d="M4 20h4.5L20 8.5 15.5 4 4 15.5V20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 6 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="a-duplicar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="a-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="a-cima" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-baixo" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-alerta" viewBox="0 0 24 24"><path d="M12 3.5 2.8 20h18.4L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-restaurar" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.4 7.2M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="a-sair" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8M10 12h11M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-imagem" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><path d="m5 18 5-5 3 3 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="a-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="a-trofeu" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-servidor" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="14" width="17" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h.1M7 17h.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="a-cadeado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="a-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- ============================ LOGIN ============================ -->
+  <div class="login-tela" id="login-admin">
+    <div class="login-card">
+      <a class="marca login-marca" href="index.html">
+        <span class="marca__simbolo"><svg class="icone" aria-hidden="true"><use href="#a-montanha"></use></svg></span>
+        <span class="marca__texto"><span class="marca__nome">UAI TREKKING</span><span class="marca__tag">Área do organizador</span></span>
+      </a>
+
+      <h1>Área do organizador</h1>
+      <p class="login-sub">Acesso local — use em dispositivo de confiança.</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="campo-senha">Senha</label>
+          <input type="password" id="campo-senha" name="senha" autocomplete="current-password" placeholder="Digite sua senha" aria-describedby="erro-login">
+          <p class="campo__erro" id="erro-login" role="alert" hidden></p>
+        </div>
+        <button class="btn btn--destaque btn--lg btn--bloco" type="submit" id="btn-entrar">
+          <svg class="icone" aria-hidden="true"><use href="#a-cadeado"></use></svg>
+          Entrar
+        </button>
+      </form>
+
+      <div class="login-aviso">
+        <svg class="icone" aria-hidden="true"><use href="#a-alerta"></use></svg>
+        <p>Proteção local (não substitui autenticação em servidor). Não cadastre dados sensíveis aqui.</p>
+      </div>
+
+      <a class="login-voltar" href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- ============================ APLICATIVO ============================ -->
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="admin-sidebar">
+      <a class="marca marca--admin" href="index.html" target="_blank" rel="noopener" aria-label="Uai Trekking — ver site">
+        <span class="marca__simbolo"><svg class="icone" aria-hidden="true"><use href="#a-montanha"></use></svg></span>
+        <span class="marca__texto"><span class="marca__nome">UAI TREKKING</span><span class="marca__tag">Organizador</span></span>
+      </a>
+
+      <nav class="admin-nav" id="nav-admin" aria-label="Seções do organizador">
+        <button type="button" data-secao="viagens" aria-current="page" class="is-ativo">
+          <svg class="icone" aria-hidden="true"><use href="#a-montanha"></use></svg>
+          Expedições
+        </button>
+        <button type="button" data-secao="galeria">
+          <svg class="icone" aria-hidden="true"><use href="#a-imagem"></use></svg>
+          Galeria
+        </button>
+        <button type="button" data-secao="dados">
+          <svg class="icone" aria-hidden="true"><use href="#a-servidor"></use></svg>
+          Dados
+        </button>
+      </nav>
+
+      <div class="admin-sidebar__base">
+        <a class="admin-link" href="index.html" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#a-olho"></use></svg>
+          Ver site
+        </a>
+        <button class="admin-link" type="button" id="btn-sair">
+          <svg class="icone" aria-hidden="true"><use href="#a-sair"></use></svg>
+          Sair
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-main" id="conteudo-admin">
+      <!-- ======================= EXPEDIÇÕES ======================= -->
+      <section class="admin-secao" id="secao-viagens" aria-labelledby="titulo-viagens">
+        <div class="admin-cabecalho">
+          <div>
+            <p class="eyebrow">Catálogo</p>
+            <h1 id="titulo-viagens">Expedições</h1>
+            <p class="admin-cabecalho__sub">Gerencie os roteiros publicados no site.</p>
+          </div>
+          <button class="btn btn--destaque" type="button" id="btn-nova-viagem">
+            <svg class="icone" aria-hidden="true"><use href="#a-mais"></use></svg>
+            Nova expedição
+          </button>
+        </div>
+
+        <div class="admin-barra">
+          <div class="campo admin-busca">
+            <label for="busca-viagens" class="sr-only">Buscar por título ou local</label>
+            <svg class="icone" aria-hidden="true"><use href="#a-busca"></use></svg>
+            <input type="search" id="busca-viagens" placeholder="Buscar por título ou local">
+          </div>
+          <p class="admin-contagem" id="contagem-viagens" aria-live="polite">0 expedições</p>
+        </div>
+
+        <div class="tabela-wrap">
+          <table class="tabela-admin" id="tabela-viagens">
+            <caption class="sr-only">Expedições cadastradas no site</caption>
+            <thead>
+              <tr>
+                <th scope="col">Expedição</th>
+                <th scope="col">Local</th>
+                <th scope="col">Data</th>
+                <th scope="col">Nível</th>
+                <th scope="col">Preço</th>
+                <th scope="col">Vagas</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-viagens"></tbody>
+          </table>
+        </div>
+
+        <div class="estado-vazio" id="viagens-vazio" hidden>
+          <span class="estado-vazio__icone"><svg class="icone" aria-hidden="true"><use href="#a-montanha"></use></svg></span>
+          <h3>Nenhuma expedição cadastrada</h3>
+          <p>Cadastre o primeiro roteiro para ele aparecer no site.</p>
+          <button class="btn btn--destaque" type="button" id="btn-nova-viagem-vazio">Nova expedição</button>
+        </div>
+      </section>
+
+      <!-- ======================= GALERIA ======================= -->
+      <section class="admin-secao" id="secao-galeria" aria-labelledby="titulo-galeria" hidden>
+        <div class="admin-cabecalho">
+          <div>
+            <p class="eyebrow">Fotos</p>
+            <h1 id="titulo-galeria">Galeria</h1>
+            <p class="admin-cabecalho__sub">Fotos exibidas no site, na ordem definida abaixo.</p>
+          </div>
+          <button class="btn btn--destaque" type="button" id="btn-nova-foto">
+            <svg class="icone" aria-hidden="true"><use href="#a-mais"></use></svg>
+            Nova foto
+          </button>
+        </div>
+
+        <div class="galeria-admin" id="lista-galeria"></div>
+
+        <div class="estado-vazio" id="galeria-vazio" hidden>
+          <span class="estado-vazio__icone"><svg class="icone" aria-hidden="true"><use href="#a-imagem"></use></svg></span>
+          <h3>Nenhuma foto na galeria</h3>
+          <p>Adicione fotos para dar vida à página inicial.</p>
+          <button class="btn btn--destaque" type="button" id="btn-nova-foto-vazio">Nova foto</button>
+        </div>
+      </section>
+
+      <!-- ======================= DADOS ======================= -->
+      <section class="admin-secao" id="secao-dados" aria-labelledby="titulo-dados" hidden>
+        <div class="admin-cabecalho">
+          <div>
+            <p class="eyebrow">Publicação</p>
+            <h1 id="titulo-dados">Dados</h1>
+            <p class="admin-cabecalho__sub">Backup, exportação e publicação do catálogo.</p>
+          </div>
+        </div>
+
+        <div class="aviso-dados">
+          <svg class="icone" aria-hidden="true"><use href="#a-alerta"></use></svg>
+          <p><strong>As alterações ficam só neste navegador</strong> até você exportar o JSON e substituir o arquivo <code>data.js</code> no site.</p>
+        </div>
+
+        <div class="admin-cartoes">
+          <article class="admin-cartao">
+            <h2>Salvar neste navegador</h2>
+            <p>Grava as alterações no <code>localStorage</code> deste dispositivo e atualiza a prévia do site.</p>
+            <p class="status-salvo" id="status-salvo" aria-live="polite">Nenhuma alteração salva nesta sessão.</p>
+            <button class="btn btn--primario" type="button" id="btn-salvar">
+              <svg class="icone" aria-hidden="true"><use href="#a-check"></use></svg>
+              Salvar no navegador
+            </button>
+          </article>
+
+          <article class="admin-cartao">
+            <h2>Publicar no site</h2>
+            <p>Baixe o arquivo <code>data.js</code> pronto e substitua o existente na pasta do site. É o passo que torna as mudanças públicas.</p>
+            <div class="admin-cartao__acoes">
+              <button class="btn btn--destaque" type="button" id="btn-baixar-datajs">
+                <svg class="icone" aria-hidden="true"><use href="#a-download"></use></svg>
+                Baixar data.js
+              </button>
+              <button class="btn btn--secundario" type="button" id="btn-exportar">
+                <svg class="icone" aria-hidden="true"><use href="#a-download"></use></svg>
+                Exportar JSON
+              </button>
+            </div>
+          </article>
+
+          <article class="admin-cartao">
+            <h2>Backup e restauração</h2>
+            <p>Importe um JSON exportado anteriormente ou volte ao conteúdo publicado no <code>data.js</code>.</p>
+            <div class="admin-cartao__acoes">
+              <button class="btn btn--secundario" type="button" id="btn-importar">
+                <svg class="icone" aria-hidden="true"><use href="#a-upload"></use></svg>
+                Importar JSON
+              </button>
+              <button class="btn btn--perigo" type="button" id="btn-restaurar">
+                <svg class="icone" aria-hidden="true"><use href="#a-restaurar"></use></svg>
+                Restaurar dados publicados
+              </button>
+            </div>
+            <input type="file" id="input-importar" accept=".json,application/json" hidden>
+          </article>
+        </div>
+
+        <div class="admin-resumo-dados">
+          <h2>Resumo do catálogo</h2>
+          <p id="resumo-dados">—</p>
+          <ol class="passos-publicacao">
+            <li>Edite as expedições e a galeria nas abas ao lado.</li>
+            <li>Confira a prévia em “Ver site” (o navegador usa os dados salvos).</li>
+            <li>Clique em <strong>Baixar data.js</strong>.</li>
+            <li>Substitua o arquivo <code>data.js</code> na hospedagem por esse download.</li>
+            <li>Abra o site numa aba anônima para conferir a versão publicada.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ DIÁLOGO: VIAGEM ============================ -->
+  <dialog class="admin-dialogo" id="dialogo-viagem" aria-labelledby="titulo-dialogo-viagem">
+    <div class="admin-dialogo__topo">
+      <div>
+        <h2 id="titulo-dialogo-viagem">Nova expedição</h2>
+        <p>Campos com * são obrigatórios.</p>
+      </div>
+      <button class="icone-btn" type="button" data-fechar-dialogo aria-label="Fechar formulário">
+        <svg class="icone" aria-hidden="true"><use href="#a-fechar"></use></svg>
+      </button>
+    </div>
+
+    <form id="form-viagem" class="admin-form" novalidate>
+      <div class="admin-form__rolagem">
+        <div class="erros-resumo" id="erros-viagem" role="alert" hidden></div>
+
+        <fieldset class="admin-bloco">
+          <legend>Informações básicas</legend>
+          <div class="campo">
+            <label for="v-titulo">Título do roteiro *</label>
+            <input type="text" id="v-titulo" name="titulo" maxlength="80" required>
+          </div>
+          <div class="campo-grupo">
+            <div class="campo">
+              <label for="v-local">Local (cidade/parque + UF) *</label>
+              <input type="text" id="v-local" name="local" maxlength="90" required placeholder="Santana do Riacho • MG">
+            </div>
+            <div class="campo">
+              <label for="v-data">Data de saída *</label>
+              <input type="date" id="v-data" name="data" required>
+            </div>
+          </div>
+          <div class="campo-grupo">
+            <div class="campo">
+              <label for="v-categoria">Categoria *</label>
+              <div class="campo__select">
+                <select id="v-categoria" name="categoria" required>
+                  <option>Trilha</option><option>Cachoeira</option><option>Travessia</option>
+                  <option>Gruta</option><option>Mirante</option><option>Camping</option>
+                </select>
+                <svg class="icone" aria-hidden="true"><use href="#a-chevron"></use></svg>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="v-dificuldade">Dificuldade *</label>
+              <div class="campo__select">
+                <select id="v-dificuldade" name="dificuldade" required>
+                  <option>Leve</option><option>Moderado</option><option>Intenso</option>
+                </select>
+                <svg class="icone" aria-hidden="true"><use href="#a-chevron"></use></svg>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-bloco">
+          <legend>Operação</legend>
+          <div class="campo-grupo">
+            <div class="campo">
+              <label for="v-duracao">Duração *</label>
+              <input type="text" id="v-duracao" name="duracao" maxlength="40" required placeholder="Bate-volta (1 dia)">
+            </div>
+            <div class="campo">
+              <label for="v-preco">Preço por pessoa (R$) *</label>
+              <input type="number" id="v-preco" name="preco" min="10" step="0.01" inputmode="decimal" required>
+            </div>
+          </div>
+          <div class="campo-grupo">
+            <div class="campo">
+              <label for="v-dias">Dias</label>
+              <input type="number" id="v-dias" name="dias" min="0" step="1" value="1">
+            </div>
+            <div class="campo">
+              <label for="v-noites">Noites</label>
+              <input type="number" id="v-noites" name="noites" min="0" step="1" value="0">
+            </div>
+            <div class="campo">
+              <label for="v-vagas">Vagas *</label>
+              <input type="number" id="v-vagas" name="vagas" min="1" max="50" step="1" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-bloco">
+          <legend>Mídia</legend>
+          <div class="campo">
+            <label for="v-imagem">Imagem (URL) *</label>
+            <input type="url" id="v-imagem" name="imagem" placeholder="https://…" required>
+            <p class="campo__ajuda">Use uma URL https de imagem ou um caminho relativo do site.</p>
+          </div>
+          <div class="preview-imagem">
+            <img id="v-preview" alt="Prévia da imagem da expedição" onerror="adminImgFallback(this)">
+            <span id="v-preview-vazio">A prévia aparece aqui</span>
+          </div>
+          <div class="campo">
+            <label for="v-imagem-alt">Texto alternativo da imagem *</label>
+            <input type="text" id="v-imagem-alt" name="imagemAlt" maxlength="160" required>
+          </div>
+        </fieldset>
+
+        <fieldset class="admin-bloco">
+          <legend>Conteúdo</legend>
+          <div class="campo">
+            <label for="v-resumo">Resumo (até 160 caracteres) *</label>
+            <textarea id="v-resumo" name="resumo" rows="3" maxlength="160" required></textarea>
+            <p class="campo__ajuda"><span id="contador-resumo">0</span>/160</p>
+          </div>
+          <div class="campo">
+            <label for="v-descricao">Descrição completa *</label>
+            <textarea id="v-descricao" name="descricao" rows="4" required></textarea>
+          </div>
+          <div class="campo">
+            <label for="v-itinerario">Itinerário completo *</label>
+            <textarea id="v-itinerario" name="itinerario" rows="6" required placeholder="06:30 — Encontro em BH…"></textarea>
+          </div>
+
+          <div class="campo">
+            <span class="campo__label">Itens inclusos *</span>
+            <div class="linhas-lista" id="lista-inclusos"></div>
+            <button class="btn btn--secundario btn--sm" type="button" id="btn-add-incluso">+ Adicionar item</button>
+          </div>
+
+          <div class="campo">
+            <span class="campo__label">O que levar</span>
+            <div class="linhas-lista" id="lista-levar"></div>
+            <button class="btn btn--secundario btn--sm" type="button" id="btn-add-levar">+ Adicionar item</button>
+          </div>
+
+          <div class="campo">
+            <label for="v-link">Link de pagamento (https, opcional)</label>
+            <input type="url" id="v-link" name="linkPagamento" placeholder="https://…">
+            <p class="campo__ajuda">Se preenchido, o site oferece o pagamento externo. Nenhum cartão é coletado.</p>
+          </div>
+
+          <div class="admin-checks">
+            <label class="check-inline"><input type="checkbox" id="v-destaque" name="destaque"> Marcar como destaque</label>
+            <label class="check-inline"><input type="checkbox" id="v-ativo" name="ativo" checked> Publicar (ativo)</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="admin-dialogo__rodape">
+        <button class="btn btn--secundario" type="button" data-fechar-dialogo>Cancelar</button>
+        <button class="btn btn--destaque" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============================ DIÁLOGO: FOTO ============================ -->
+  <dialog class="admin-dialogo admin-dialogo--sm" id="dialogo-foto" aria-labelledby="titulo-dialogo-foto">
+    <div class="admin-dialogo__topo">
+      <div>
+        <h2 id="titulo-dialogo-foto">Nova foto</h2>
+        <p>Campos com * são obrigatórios.</p>
+      </div>
+      <button class="icone-btn" type="button" data-fechar-dialogo aria-label="Fechar formulário">
+        <svg class="icone" aria-hidden="true"><use href="#a-fechar"></use></svg>
+      </button>
+    </div>
+
+    <form id="form-foto" class="admin-form" novalidate>
+      <div class="admin-form__rolagem">
+        <div class="erros-resumo" id="erros-foto" role="alert" hidden></div>
+        <div class="campo">
+          <label for="f-url">URL da imagem *</label>
+          <input type="url" id="f-url" name="url" placeholder="https://…" required>
+        </div>
+        <div class="preview-imagem preview-imagem--quadrada">
+          <img id="f-preview" alt="Prévia da foto" onerror="adminImgFallback(this)">
+          <span id="f-preview-vazio">A prévia aparece aqui</span>
+        </div>
+        <div class="campo">
+          <label for="f-alt">Texto alternativo *</label>
+          <input type="text" id="f-alt" name="alt" maxlength="160" required>
+        </div>
+        <div class="campo">
+          <label for="f-legenda">Legenda *</label>
+          <input type="text" id="f-legenda" name="legenda" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-local">Local *</label>
+          <input type="text" id="f-local" name="local" maxlength="100" required placeholder="Serra do Cipó • MG">
+        </div>
+      </div>
+      <div class="admin-dialogo__rodape">
+        <button class="btn btn--secundario" type="button" data-fechar-dialogo>Cancelar</button>
+        <button class="btn btn--destaque" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============================ DIÁLOGO: CONFIRMAÇÃO ============================ -->
+  <dialog class="admin-dialogo admin-dialogo--sm" id="dialogo-confirmar" aria-labelledby="titulo-confirmar" aria-describedby="texto-confirmar">
+    <div class="admin-dialogo__topo">
+      <h2 id="titulo-confirmar">Confirmar ação</h2>
+      <button class="icone-btn" type="button" data-fechar-dialogo aria-label="Cancelar">
+        <svg class="icone" aria-hidden="true"><use href="#a-fechar"></use></svg>
+      </button>
+    </div>
+    <div class="admin-dialogo__corpo">
+      <p id="texto-confirmar">Tem certeza?</p>
+    </div>
+    <div class="admin-dialogo__rodape">
+      <button class="btn btn--secundario" type="button" id="btn-cancelar-confirmar">Cancelar</button>
+      <button class="btn btn--perigo" type="button" id="btn-confirmar-acao">Excluir</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
