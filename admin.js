@@ -241,8 +241,8 @@
     const base = (window.DATA && window.DATA.config) || {};
     const fonte = { ...base, ...(config && typeof config === "object" ? config : {}) };
     return {
-      whatsapp: soDigitos(fonte.whatsapp) || "5531999999999",
-      whatsappExibicao: String(fonte.whatsappExibicao || "(31) 99999-9999"),
+      whatsapp: soDigitos(fonte.whatsapp) || "5537998671199",
+      whatsappExibicao: String(fonte.whatsappExibicao || "(37) 99867-1199"),
       email: String(fonte.email || "contato@uaitrekking.com.br"),
       site: String(fonte.site || "www.uaitrekking.com.br"),
       cidade: String(fonte.cidade || "Belo Horizonte & interior • MG"),

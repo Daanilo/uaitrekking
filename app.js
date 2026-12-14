@@ -75,8 +75,8 @@
   function configPublicada() {
     const base = (window.DATA && window.DATA.config) || {};
     return {
-      whatsapp: soDigitos(base.whatsapp) || "5531999999999",
-      whatsappExibicao: base.whatsappExibicao || "(31) 99999-9999",
+      whatsapp: soDigitos(base.whatsapp) || "5537998671199",
+      whatsappExibicao: base.whatsappExibicao || "(37) 99867-1199",
       email: base.email || "contato@uaitrekking.com.br",
       cidade: base.cidade || "Belo Horizonte & interior • MG",
       instagram: base.instagram || "",
@@ -152,7 +152,7 @@
             viagens: salvo.viagens.map(normalizarViagem).filter(Boolean),
             galeria: salvo.galeria.map(normalizarFoto).filter(Boolean)
           };
-          dados.config.whatsapp = soDigitos(dados.config.whatsapp) || "5531999999999";
+          dados.config.whatsapp = soDigitos(dados.config.whatsapp) || "5537998671199";
         }
       }
     } catch {

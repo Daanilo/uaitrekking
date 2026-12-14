@@ -20,8 +20,8 @@
    ========================================================================== */
 
 const CONFIG = {
-  whatsapp: "5531999999999",          // ← troque pelo WhatsApp real (DDI+DDD+número)
-  whatsappExibicao: "(31) 99999-9999",
+  whatsapp: "5537998671199",
+  whatsappExibicao: "(37) 99867-1199",
   email: "contato@uaitrekking.com.br",
   site: "www.uaitrekking.com.br",
   cidade: "Belo Horizonte & interior • MG",
