@@ -459,6 +459,13 @@ p:last-child { margin-bottom: 0; }
   flex: none;
 }
 .marca__simbolo .icone { width: 24px; height: 24px; }
+.marca__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  flex: none;
+}
 .marca__texto { display: flex; flex-direction: column; line-height: 1.1; }
 .marca__nome {
   font-family: var(--fonte-display);
@@ -1053,6 +1060,13 @@ p:last-child { margin-bottom: 0; }
 .rodape__impacto .icone { width: 16px; height: 16px; color: var(--cor-verde-menta); margin-top: 2px; }
 .marca--rodape { color: #fff; }
 .marca--rodape .marca__tag { color: var(--cor-destaque); }
+.marca--rodape .marca__logo,
+.pagina-legal__header .marca__logo {
+  background: rgba(255,255,255,.94);
+  padding: 4px 6px;
+  border-radius: var(--raio-md);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
 .rodape__col { display: flex; flex-direction: column; gap: 2px; }
 .rodape__col h3 {
   font-size: var(--texto-xs);
@@ -1584,6 +1598,7 @@ p:last-child { margin-bottom: 0; }
   .container { padding-inline: 24px; }
   .site-header { height: var(--altura-header); }
   .marca__simbolo { width: 44px; height: 44px; }
+  .marca__logo { height: 50px; }
   .marca__nome { font-size: 17px; }
   .nav { display: flex; align-items: center; gap: var(--esp-4); }
   .menu-btn, .menu-mobile { display: none !important; }

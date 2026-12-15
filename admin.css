@@ -80,6 +80,12 @@
 .marca--admin { color: #fff; }
 .marca--admin .marca__tag { color: var(--cor-destaque); }
 .marca--admin .marca__simbolo { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.marca--admin .marca__logo {
+  background: rgba(255,255,255,.94);
+  padding: 4px 6px;
+  border-radius: var(--raio-md);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
 
 .admin-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .admin-nav::-webkit-scrollbar { display: none; }
